@@ -103,7 +103,28 @@
   .close .cline{width:84px;height:3px;background:var(--amber);border-radius:3px;margin:24px 0 14px}
   .close .src{font-size:11.5px;color:#C3B5E8}
   .foot{max-width:1120px;margin:0 auto;text-align:center;font-size:11px;color:var(--mut2);padding-top:6px}
-  @media print{ body{background:#fff} .slide{box-shadow:none;border:1px solid var(--border);page-break-after:always;margin-bottom:0} }
+  /* ===== 프레젠테이션 모드 ===== */
+  html,body{height:100%;overflow:hidden}
+  body.prez .wrap{max-width:none;width:100vw;height:100vh;padding:0;margin:0;display:flex;align-items:center;justify-content:center}
+  body.prez #deck{position:relative;width:1180px;height:664px;transform-origin:center center;flex:0 0 auto}
+  body.prez #deck .slide{position:absolute;top:0;left:0;width:1180px;height:664px;min-height:0;margin:0;
+    display:none;overflow:hidden;box-shadow:0 24px 60px rgba(83,56,158,.18)}
+  body.prez #deck .slide.active{display:flex;animation:fade .35s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  body.prez .foot{display:none}
+  .nav{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px;
+    background:rgba(255,255,255,.92);border:1px solid var(--border);border-radius:999px;padding:7px 14px;
+    box-shadow:var(--shadow);z-index:100;font-family:var(--font);backdrop-filter:blur(6px)}
+  .nav button{border:none;background:var(--violet);color:#fff;width:34px;height:34px;border-radius:50%;
+    font-size:17px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .15s}
+  .nav button:hover{background:var(--violet-d)}
+  .nav button:disabled{opacity:.3;cursor:default}
+  .nav .ind{font-size:14px;font-weight:700;color:var(--violet-d);min-width:56px;text-align:center}
+  .nav .fs{background:var(--v100);color:var(--violet-d);font-size:14px}
+  .progress{position:fixed;top:0;left:0;height:4px;background:var(--violet);z-index:101;width:0;transition:width .3s}
+  .hint{position:fixed;bottom:64px;left:50%;transform:translateX(-50%);font-size:12px;color:var(--mut2);
+    font-family:var(--font);z-index:100;opacity:.85}
+
   @media (max-width:880px){
     .slide{padding:30px 22px;min-height:0}
     h1.t{font-size:24px}.grid3,.grid2{grid-template-columns:1fr}.row{flex-direction:column}.grid4{grid-template-columns:1fr 1fr}
@@ -386,40 +407,9 @@
     </div>
   </section>
 
-  <!-- S11 수당·인센티브 -->
+  <!-- S11 기대효과 -->
   <section class="slide">
-    <div class="kicker">10 · INCENTIVE</div>
-    <h1 class="t">수당·인센티브 (타 기관 비교)</h1>
-    <div class="sub">본원 = 정상 급여 + 근무외 시간 도수치료에만 항목별 인센티브 추가</div>
-    <div class="row" style="margin-top:18px;align-items:flex-start">
-      <div style="flex:1.3">
-        <div style="font-weight:700;color:var(--violet-d);margin-bottom:8px">본원 — 근무외 도수 인센티브 (처방시간 기준: 30분 3만 / 60분 6만)</div>
-        <table>
-          <thead class="th-c"><tr><th>항목</th><th>금액</th><th>지급률</th><th>수당</th></tr></thead>
-          <tbody class="th-c">
-            <tr><td class="strong">도수A</td><td>80,000</td><td>37.5%</td><td class="pos">30,000</td></tr>
-            <tr><td class="strong">도수B</td><td>150,000</td><td>40%</td><td class="pos">60,000</td></tr>
-            <tr><td class="strong">도수N</td><td>50,000</td><td>60%</td><td class="pos">30,000</td></tr>
-            <tr><td class="strong">R53 도수</td><td>60,000</td><td>50%</td><td class="pos">30,000</td></tr>
-          </tbody>
-        </table>
-        <p class="note">※ 도수N(비급여 5만)은 도수M(43,850, 관리급여)과 별개. 도수M은 인센티브 없음.</p>
-      </div>
-      <div class="card tint pad" style="flex:1">
-        <div style="font-weight:700;color:var(--violet-d);margin-bottom:8px">타 기관 책정 방식</div>
-        <ul class="cl" style="margin-top:4px">
-          <li>모든 도수 청구에 건당 수당</li>
-          <li>항목별 30% — 기본급 없음</li>
-          <li>항목별 10~20% — 기본급 있음 <span style="color:var(--mut)">(본원과 유사한 비율대)</span></li>
-        </ul>
-      </div>
-    </div>
-    <div class="band" style="margin-top:16px;text-align:left">타 기관은 <b>모든 도수치료</b>에 인센티브를 적용(비율에 따라 기본급 유무가 갈림) &nbsp;/&nbsp; 본원은 <b>정상 급여</b>를 지급하면서, <b>근무시간 외 도수치료</b>를 시행할 때만 위 표와 같은 항목별 인센티브를 추가 지급 (지급률↔수익률 연동)</div>
-  </section>
-
-  <!-- S12 기대효과 -->
-  <section class="slide">
-    <div class="kicker">11 · OUTLOOK</div>
+    <div class="kicker">10 · OUTLOOK</div>
     <h1 class="t">기대 효과 및 모니터링</h1>
     <div class="sub">전제 기반 추정 (현행 도수부문 월 매출 약 786만 원)</div>
     <div class="row" style="margin-top:20px;align-items:flex-start">
@@ -444,12 +434,12 @@
     <p style="font-size:13px;color:var(--mut);margin-top:18px"><b style="color:var(--violet-d)">재평가 연계</b> &nbsp;도수치료 평가주기(3년)에 맞춰 비급여 관리 강화 동향 점검 및 예비 전략 적용 시점 사전 검토</p>
   </section>
 
-  <!-- S11 마무리 -->
+  <!-- S12 마무리 -->
   <section class="slide" style="padding:0">
     <div class="close">
       <div class="ck">핵심 메시지</div>
       <h2>도수치료를 '복합 패키지·관리급여 도수M·R53 도수' 3가지 서비스로 나누고,<br>−52% 절벽은 2개 패키지 순환과 환자 전환으로 방어한다.</h2>
-      <div class="cs">체외충격파 가이드라인(7월) 대응 — 충격파·신장분사 순환으로 횟수 소진·실손 리스크 분산. 신규·기존 모두 2주 물리치료 선행(기존은 세부 미정), 신경계 R53 안내.</div>
+      <div class="cs">체외충격파 가이드라인(7월) 대응 — 충격파·신장분사 순환으로 횟수 소진·실손 리스크 분산. 신규는 2주 물리치료 선행, 기존은 물치 이력 시 바로 도수M, 신경계 R53 안내.</div>
       <div class="cline"></div>
       <div class="src">근거: 본원 청구 데이터(2025.11~2026.05), 2026.6.4 건정심 자료·심평원 Q&amp;A·시스템 매뉴얼 &nbsp;|&nbsp; 선행치료 기준·R53 취급·매출 추정은 최종 고시·심사팀 검토로 확정</div>
     </div>
@@ -475,6 +465,83 @@ new Chart(document.getElementById("c1"),{
             y:{stacked:true,grid:{color:"#EFE7FB"},ticks:{color:"#98A2B3",font:{family:"Pretendard Variable"}}}}
   }
 });
+</script>
+<script>
+(function(){
+  function init(){
+    var wrap = document.querySelector('.wrap');
+    var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+    if(!wrap || !slides.length) return;
+
+    // 슬라이드를 deck로 감싸기
+    var deck = document.createElement('div'); deck.id = 'deck';
+    slides.forEach(function(s){ deck.appendChild(s); });
+    var foot = wrap.querySelector('.foot');
+    wrap.insertBefore(deck, wrap.firstChild);
+    document.body.classList.add('prez');
+
+    // 진행바
+    var prog = document.createElement('div'); prog.className='progress'; document.body.appendChild(prog);
+
+    // 네비게이션
+    var nav = document.createElement('div'); nav.className='nav';
+    var prev = document.createElement('button'); prev.innerHTML='‹'; prev.title='이전 (←)';
+    var ind = document.createElement('span'); ind.className='ind';
+    var next = document.createElement('button'); next.innerHTML='›'; next.title='다음 (→)';
+    var fs = document.createElement('button'); fs.className='fs'; fs.innerHTML='⛶'; fs.title='전체화면 (F)';
+    nav.appendChild(prev); nav.appendChild(ind); nav.appendChild(next); nav.appendChild(fs);
+    document.body.appendChild(nav);
+
+    var hint = document.createElement('div'); hint.className='hint';
+    hint.textContent='← → 또는 클릭으로 이동 · F 전체화면';
+    document.body.appendChild(hint);
+    setTimeout(function(){ hint.style.transition='opacity .6s'; hint.style.opacity='0'; }, 3500);
+
+    var cur = 0;
+    function fit(){
+      var s = Math.min(window.innerWidth/1180, window.innerHeight/664) * 0.95;
+      deck.style.transform = 'scale(' + s + ')';
+    }
+    function show(i){
+      cur = Math.max(0, Math.min(slides.length-1, i));
+      slides.forEach(function(s,idx){ s.classList.toggle('active', idx===cur); });
+      ind.textContent = (cur+1) + ' / ' + slides.length;
+      prev.disabled = cur===0; next.disabled = cur===slides.length-1;
+      prog.style.width = ((cur+1)/slides.length*100) + '%';
+      // 차트가 있는 슬라이드면 리사이즈
+      var cv = slides[cur].querySelector('canvas');
+      if(cv && window.Chart){ var ch = Chart.getChart(cv); if(ch){ setTimeout(function(){ ch.resize(); }, 50); } }
+    }
+    function go(d){ show(cur + d); }
+
+    prev.onclick = function(e){ e.stopPropagation(); go(-1); };
+    next.onclick = function(e){ e.stopPropagation(); go(1); };
+    fs.onclick = function(e){
+      e.stopPropagation();
+      if(!document.fullscreenElement){ document.documentElement.requestFullscreen && document.documentElement.requestFullscreen(); }
+      else { document.exitFullscreen && document.exitFullscreen(); }
+    };
+
+    document.addEventListener('keydown', function(e){
+      if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){ e.preventDefault(); go(1); }
+      else if(e.key==='ArrowLeft'||e.key==='PageUp'){ e.preventDefault(); go(-1); }
+      else if(e.key==='Home'){ show(0); }
+      else if(e.key==='End'){ show(slides.length-1); }
+      else if(e.key==='f'||e.key==='F'){ fs.onclick(e); }
+    });
+
+    // 화면 클릭: 우측 절반 다음, 좌측 절반 이전 (네비/링크 제외)
+    deck.addEventListener('click', function(e){
+      if(e.target.closest('a,button')) return;
+      if(e.clientX > window.innerWidth/2) go(1); else go(-1);
+    });
+
+    window.addEventListener('resize', fit);
+    fit(); show(0);
+  }
+  if(document.readyState==='loading') window.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
 </script>
 </body>
 </html>
